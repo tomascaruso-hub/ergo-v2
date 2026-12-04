@@ -17,8 +17,11 @@ export default defineConfig({
       title: 'My Docs',
       customCss: [
         'katex/dist/katex.min.css',
+        './src/styles/print.css',
       ],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+      components: {
+        PageTitle: './src/components/CustomPageTitle.astro',
+      },
       sidebar: [
         {
           label: 'Oficial',

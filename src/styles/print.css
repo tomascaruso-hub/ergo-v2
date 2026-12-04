@@ -1,0 +1,87 @@
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  /* Forzar tema claro con mayor especificidad que los estilos base y print.css de Starlight */
+  html:root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    --sl-color-black: #ffffff;
+    --sl-color-bg: #ffffff;
+    --sl-color-white: #0f172a;
+    --sl-color-text: #1e293b;
+    --sl-color-gray-1: #1e293b;
+    --sl-color-gray-2: #334155;
+    --sl-color-gray-3: #475569;
+    --sl-color-gray-5: #cbd5e1;
+    --sl-color-gray-6: #f1f5f9;
+    --sl-color-gray-7: #f8fafc;
+    --sl-color-hairline: #e2e8f0;
+    --sl-color-hairline-light: #e2e8f0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Ocultar navegación, barras laterales, footer y controles interactivos */
+  .no-print,
+  header.header,
+  .page > header,
+  nav.sidebar,
+  .sidebar-pane,
+  .right-sidebar-container,
+  .right-sidebar,
+  mobile-starlight-toc,
+  starlight-toc,
+  footer,
+  .sl-skip-link {
+    display: none !important;
+  }
+
+  /* Expandir el contenido al 100% del ancho imprimible */
+  .page > .main-frame {
+    padding-top: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  .main-pane {
+    width: 100% !important;
+    --sl-sidebar-width: 0px;
+    --sl-content-width: 100%;
+  }
+
+  .sl-container {
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  main > .content-panel {
+    padding-inline: 0 !important;
+  }
+
+  /* Evitar cortes de página dentro de fórmulas KaTeX, tablas, citas y asides */
+  .katex-display,
+  .katex-block-wrapper,
+  table,
+  blockquote,
+  aside,
+  .starlight-aside {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Mantener cada título junto al párrafo o fórmula que lo sigue */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
