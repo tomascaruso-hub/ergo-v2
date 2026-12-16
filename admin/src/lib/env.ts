@@ -1,3 +1,5 @@
+import { env as cfEnv } from "cloudflare:workers";
+
 export interface WorkerEnv {
   SESSION_SECRET: string;
   ALLOWED_EMAIL_DOMAINS?: string;
@@ -8,12 +10,29 @@ export interface WorkerEnv {
   [key: string]: unknown;
 }
 
+function resolveEnv(providedEnv?: unknown): Record<string, unknown> {
+  if (
+    providedEnv &&
+    typeof providedEnv === "object" &&
+    Object.keys(providedEnv).length > 0
+  ) {
+    return providedEnv as Record<string, unknown>;
+  }
+  if (typeof cfEnv === "object" && cfEnv !== null) {
+    return cfEnv as unknown as Record<string, unknown>;
+  }
+  if (typeof process !== "undefined" && process.env) {
+    return process.env as Record<string, unknown>;
+  }
+  return {};
+}
+
 export function getOptionalEnv(
   env: unknown,
   key: keyof WorkerEnv,
 ): string | undefined {
-  if (!env || typeof env !== "object") return undefined;
-  const val = (env as Record<string, unknown>)[key];
+  const targetEnv = resolveEnv(env);
+  const val = targetEnv[key as string];
   return typeof val === "string" && val.length > 0 ? val : undefined;
 }
 
