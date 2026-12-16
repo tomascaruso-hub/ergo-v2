@@ -6,7 +6,7 @@ export const prerender = false;
 
 export const GET: APIRoute = async ({ cookies }) => {
   const secret = getOptionalEnv(undefined, "SESSION_SECRET");
-
+  console.log("DEPLOY CHECK");
   if (!secret) {
     return new Response(
       JSON.stringify({

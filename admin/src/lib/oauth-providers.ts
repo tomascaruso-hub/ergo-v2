@@ -1,4 +1,4 @@
-import { getAllowedEmailDomains, getOptionalEnv, getRequiredEnv } from "./env";
+import { getAllowedEmailDomains, getRequiredEnv } from "./env";
 import type { OAuthProviderId, SessionUser } from "./session";
 
 export interface OAuthProviderConfig {
