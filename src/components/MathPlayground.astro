@@ -1,9 +1,18 @@
 ---
 const shortcuts = [
-  { label: '∫ Gaussiana', latex: '\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}' },
-  { label: 'E=mc²', latex: 'E = mc^2' },
-  { label: '∑ Euler', latex: '\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}' },
-  { label: 'Matriz', latex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}' },
+  {
+    label: "∫ Gaussiana",
+    latex: "\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}",
+  },
+  { label: "E=mc²", latex: "E = mc^2" },
+  {
+    label: "∑ Euler",
+    latex: "\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}",
+  },
+  {
+    label: "Matriz",
+    latex: "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+  },
 ];
 
 const defaultContent = `La integral de Gauss en bloque:
@@ -18,20 +27,22 @@ Así se ven tus contribuciones subidas a la página.`;
       <span class="header-title">Demo interactiva</span>
     </div>
     <div class="quick-tags">
-      {
-        shortcuts.map((s) => (
-          <button type="button" class="tag-btn" data-latex={s.latex}>
-            {s.label}
-          </button>
-        ))
-      }
+      {shortcuts.map((s) => (
+        <button type="button" class="tag-btn" data-latex={s.latex}>
+          {s.label}
+        </button>
+      ))}
     </div>
   </div>
 
   <div class="playground-body">
     <div class="panel-box editor-panel">
       <div class="panel-label">Escribe texto y LaTeX</div>
-      <textarea id="playground-input" rows="7" spellcheck="false">{defaultContent}</textarea>
+      <textarea
+        id="playground-input"
+        rows="7"
+        spellcheck="false"
+      >{defaultContent}</textarea>
     </div>
 
     <div class="panel-box preview-panel">
@@ -42,7 +53,7 @@ Así se ven tus contribuciones subidas a la página.`;
 </div>
 
 <script>
-  import katex from 'katex';
+  import katex from "katex";
 
   function renderMath(text: string): string {
     if (!text.trim()) {
@@ -50,13 +61,16 @@ Así se ven tus contribuciones subidas a la página.`;
     }
 
     // reemplazar los dólares escapados temporalmente para evitar conflictos
-    const ESCAPED = '___ESCAPED_DOLLAR___';
+    const ESCAPED = "___ESCAPED_DOLLAR___";
     let safe = text.replace(/\\\$/g, ESCAPED);
 
     //  $$ ... $$
     safe = safe.replace(/\$\$([\s\S]+?)\$\$/g, (_, latex) => {
       try {
-        const html = katex.renderToString(latex.trim(), { displayMode: true, throwOnError: false });
+        const html = katex.renderToString(latex.trim(), {
+          displayMode: true,
+          throwOnError: false,
+        });
         return `<div class="katex-block-preview" style="text-align: center; margin: 0.8rem 0; overflow-x: auto;">${html}</div>`;
       } catch {
         return `<div style="color: #ef4444; font-family: monospace;">[Error en fórmula]</div>`;
@@ -66,7 +80,10 @@ Así se ven tus contribuciones subidas a la página.`;
     //  $ ... $
     safe = safe.replace(/\$([^\$\n]+?)\$/g, (_, latex) => {
       try {
-        const html = katex.renderToString(latex.trim(), { displayMode: false, throwOnError: false });
+        const html = katex.renderToString(latex.trim(), {
+          displayMode: false,
+          throwOnError: false,
+        });
         return `<span class="katex-inline-preview" style="padding: 0 0.15rem;">${html}</span>`;
       } catch {
         return `<span style="color: #ef4444; font-family: monospace;">[Error]</span>`;
@@ -74,33 +91,44 @@ Así se ven tus contribuciones subidas a la página.`;
     });
 
     // Reemplazar los dólares escapados de nuevo (busca el marcador temporal)
-    safe = safe.replace(new RegExp(ESCAPED, 'g'), '$');
+    safe = safe.replace(new RegExp(ESCAPED, "g"), "$");
 
     // Reemplazar saltos de línea por <br> y doble salto de línea por un espacio vertical
-    return safe.replace(/\n\n/g, '<div style="height: 0.75rem;"></div>').replace(/\n/g, '<br>');
+    return safe
+      .replace(/\n\n/g, '<div style="height: 0.75rem;"></div>')
+      .replace(/\n/g, "<br>");
   }
 
   function initPlayground() {
-    const input = document.getElementById('playground-input') as HTMLTextAreaElement | null;
-    const output = document.getElementById('playground-output');
+    const input = document.getElementById(
+      "playground-input",
+    ) as HTMLTextAreaElement | null;
+    const output = document.getElementById("playground-output");
 
     if (input && output) {
       const update = () => {
         output.innerHTML = renderMath(input.value);
       };
 
-      input.addEventListener('input', update);
+      input.addEventListener("input", update);
       update();
 
       // Atajos de botones de inserción rápida
-      document.querySelectorAll('.tag-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const latex = btn.getAttribute('data-latex') || '';
-          const isBlock = latex.includes('\\\\') || latex.includes('\\int') || latex.includes('\\sum') || latex.includes('\\begin');
+      document.querySelectorAll(".tag-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const latex = btn.getAttribute("data-latex") || "";
+          const isBlock =
+            latex.includes("\\\\") ||
+            latex.includes("\\int") ||
+            latex.includes("\\sum") ||
+            latex.includes("\\begin");
           const insertion = isBlock ? `\n\n$$${latex}$$\n\n` : ` $${latex}$ `;
           const start = input.selectionStart;
           const end = input.selectionEnd;
-          input.value = input.value.substring(0, start) + insertion + input.value.substring(end);
+          input.value =
+            input.value.substring(0, start) +
+            insertion +
+            input.value.substring(end);
           input.focus();
           update();
         });
@@ -109,7 +137,7 @@ Así se ven tus contribuciones subidas a la página.`;
   }
 
   initPlayground();
-  document.addEventListener('astro:page-load', initPlayground);
+  document.addEventListener("astro:page-load", initPlayground);
 </script>
 
 <style>

@@ -1,0 +1,90 @@
+---
+const title = Astro.locals.starlightRoute.entry.data.title;
+---
+
+<div class="page-title-row">
+  <h1 id="_top">{title}</h1>
+  <button
+    type="button"
+    class="export-pdf-btn no-print"
+    data-print-pdf
+    aria-label="Exportar apunte a PDF"
+    title="Imprimir o guardar como PDF vectorial"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="16"
+      viewBox="0 0 24 24"
+      width="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 6 2 18 2 18 9" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <rect x="6" y="14" width="12" height="8" />
+    </svg>
+    <span>Exportar PDF</span>
+  </button>
+</div>
+
+<script>
+  import { base64 } from "astro:schema";
+
+  function bindPrintButtons() {
+    document.querySelectorAll("[data-print-pdf]").forEach((btn) => {
+      if (btn.getAttribute("data-bound") === "true") return;
+      btn.setAttribute("data-bound", "true");
+      btn.addEventListener("click", () => window.print());
+    });
+  }
+
+  bindPrintButtons();
+  document.addEventListener("astro:page-load", bindPrintButtons);
+</script>
+
+<style>
+  @layer starlight.core {
+    .page-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-top: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+
+    .export-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: 0.5rem;
+      background-color: var(--sl-color-gray-6);
+      color: var(--sl-color-white);
+      font-size: var(--sl-text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+    }
+
+    .export-pdf-btn:hover {
+      border-color: var(--sl-color-accent);
+      background-color: var(--sl-color-gray-5);
+    }
+  }
+</style>
