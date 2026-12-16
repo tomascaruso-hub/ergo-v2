@@ -1,4 +1,8 @@
 {
   "name": "ergo-v2",
   "compatibility_date": "2026-11-01",
+  "vars": {
+    "GOOGLE_CLIENT_ID": "924426044401-mjfefov9hleqrj5tqdq53sgktcuq2mag.apps.googleusercontent.com",
+    "GITHUB_CLIENT_ID": "Iv23liDplDuZlRsck8Je",
+  },
 }
