@@ -13,9 +13,9 @@ const title = Astro.locals.starlightRoute.entry.data.title;
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
       height="16"
       viewBox="0 0 24 24"
+      width="16"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
@@ -32,16 +32,18 @@ const title = Astro.locals.starlightRoute.entry.data.title;
 </div>
 
 <script>
+  import { base64 } from "astro:schema";
+
   function bindPrintButtons() {
-    document.querySelectorAll('[data-print-pdf]').forEach((btn) => {
-      if (btn.getAttribute('data-bound') === 'true') return;
-      btn.setAttribute('data-bound', 'true');
-      btn.addEventListener('click', () => window.print());
+    document.querySelectorAll("[data-print-pdf]").forEach((btn) => {
+      if (btn.getAttribute("data-bound") === "true") return;
+      btn.setAttribute("data-bound", "true");
+      btn.addEventListener("click", () => window.print());
     });
   }
 
   bindPrintButtons();
-  document.addEventListener('astro:page-load', bindPrintButtons);
+  document.addEventListener("astro:page-load", bindPrintButtons);
 </script>
 
 <style>
@@ -75,7 +77,9 @@ const title = Astro.locals.starlightRoute.entry.data.title;
       font-size: var(--sl-text-sm);
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
     }
 
     .export-pdf-btn:hover {
