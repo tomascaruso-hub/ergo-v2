@@ -25,3 +25,6 @@ pnpm-debug.log*
 # wrangler
 .dev.vars
 .dev.vars.*
+
+# plan de implementación reciente
+implementation_plan.md
