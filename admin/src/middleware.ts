@@ -18,16 +18,33 @@ export const onRequest = defineMiddleware(
 
     const path = url.pathname;
 
-    // Proteger rutas /admin/* exceptuando /admin/login
-    if (path.startsWith("/admin") && path !== "/admin/login") {
-      if (!user) {
+    if (!user) {
+      // retornar 401 JSON si es un endpoint API protegido
+      if (
+        path === "/api/transcribe" ||
+        path === "/api/quota" ||
+        path === "/api/submit-note"
+      ) {
+        return new Response(
+          JSON.stringify({
+            error: "UNAUTHORIZED",
+            message: "Debe iniciar sesión.",
+          }),
+          { status: 401, headers: { "Content-Type": "application/json" } },
+        );
+      }
+
+      // redirigir a login si intenta acceder a páginas protegidas
+      if (
+        (path.startsWith("/admin") && path !== "/admin/login") ||
+        path === "/importar"
+      ) {
         const loginUrl = new URL("/admin/login", url.origin);
         loginUrl.searchParams.set("next", path);
         return redirect(loginUrl.toString(), 302);
       }
     }
 
-    // Si el usuario ya inició sesión e intenta ir a /admin/login, redirigir a /admin
     if (path === "/admin/login" && user) {
       return redirect("/admin", 302);
     }

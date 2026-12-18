@@ -5,5 +5,14 @@
     "GITHUB_BOT_APP_ID": "6239930",
     "GITHUB_BOT_INSTALLATION_ID": "193431720",
     "GOOGLE_CLIENT_ID": "924426044401-mjfefov9hleqrj5tqdq53sgktcuq2mag.apps.googleusercontent.com",
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "AI_DAILY_USER_LIMIT": "5",
+    "AI_DAILY_GLOBAL_LIMIT": "150",
   },
+  "kv_namespaces": [
+    {
+      "binding": "ERGO_QUOTA",
+      "id": "efb1d8bf9b1746f2a0059d130c4b842a",
+    },
+  ],
 }

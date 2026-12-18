@@ -94,7 +94,10 @@ async function verifyPayload<T>(
     const jsonStr = decoder.decode(base64UrlToBytes(encodedPayload));
     const parsed = JSON.parse(jsonStr) as T & { exp?: number };
 
-    if (parsed.exp && Math.floor(Date.now() / 1000) > parsed.exp) {
+    if (
+      typeof parsed.exp !== "number" ||
+      Math.floor(Date.now() / 1000) >= parsed.exp
+    ) {
       return null;
     }
 

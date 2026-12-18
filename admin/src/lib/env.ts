@@ -7,6 +7,15 @@ export interface WorkerEnv {
   GITHUB_CLIENT_SECRET?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+
+  QUOTA_KV?: KVNamespace;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+  AI_DAILY_USER_LIMIT?: string;
+  AI_DAILY_GLOBAL_LIMIT?: string;
+  FALLBACK_API_URL?: string;
+  FALLBACK_API_KEY?: string;
+  FALLBACK_MODEL?: string;
   [key: string]: unknown;
 }
 
